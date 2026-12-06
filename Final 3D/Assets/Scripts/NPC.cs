@@ -8,6 +8,7 @@ public class NPC : MonoBehaviour
     [SerializeField] private Animator _animator;
     [SerializeField] private NavMeshAgent _navAgent;
     [SerializeField] private GameObject _explosionVFX;
+    [SerializeField] private AudioSource _explosionAudio;
 
     private Transform _playerTransform;
     private bool _wasCaptured=false;
@@ -68,8 +69,15 @@ public class NPC : MonoBehaviour
         if (_wasCaptured)
         {
             Instantiate(_explosionVFX,transform.position,Quaternion.identity);
+            
+            AudioSource _audio=Instantiate(_explosionAudio,transform.position,Quaternion.identity);
+            _audio.Play();
             Destroy(gameObject);
         }
+    }
+    public bool WasCaptured()
+    {
+        return _wasCaptured;
     }
 
 }

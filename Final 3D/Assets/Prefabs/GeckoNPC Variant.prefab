@@ -56,6 +56,10 @@ PrefabInstance:
       propertyPath: _explosionVFX
       value: 
       objectReference: {fileID: 6255487887913024624, guid: eaf566565e2c11e4390ae101a12f463e, type: 3}
+    - target: {fileID: 5661878211516207699, guid: 5584910e6aee94f1689d5347610248d5, type: 3}
+      propertyPath: _explosionAudio
+      value: 
+      objectReference: {fileID: 4129046574914977397, guid: 1f7cea9217e18134a89099e54b39d95c, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

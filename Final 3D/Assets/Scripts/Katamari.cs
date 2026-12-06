@@ -35,6 +35,14 @@ public class Katamari : MonoBehaviour
         {
             return;
         }
+        NPC collectionNPC=collection.gameObject.GetComponent<NPC>();
+        if ( collectionNPC!= null)
+        {
+            if (collectionNPC.WasCaptured())
+            {
+                return;
+            }
+        }
 
         if(otherCollider.bounds.extents.magnitude <= _katamariCollider.bounds.extents.magnitude) {
             // Grow the SPHERE OBJECT, which should be a CHILD of the Katamari object,
@@ -80,7 +88,7 @@ public class Katamari : MonoBehaviour
             // Then, DROP that Collectable.
             int random=Random.Range(0,_katamariCollection.Count);
             Vector3 _dropPosition= _sphereTransform.position;
-            _dropPosition.y+=5.0f;
+            _dropPosition.y+=10.0f;
             
             _katamariCollection[random].Drop(_dropPosition);
             
@@ -118,10 +126,10 @@ public class Katamari : MonoBehaviour
             {
                 collectable.transform.position = _sphereTransform.position;   
             }
-            else
-            {
-                Debug.LogError("null item in katamari collectables list");
-            }
+            // else
+            // {
+            //     Debug.LogError("null item in katamari collectables list");
+            // }
         }
     }
     
