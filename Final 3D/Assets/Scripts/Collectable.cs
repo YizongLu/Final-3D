@@ -1,4 +1,5 @@
 using System;
+using System.IO.Pipes;
 using UnityEngine;
 
 // Add an enum to represent an item's rarity.
@@ -14,6 +15,7 @@ public class Collectable : MonoBehaviour
     private Collider[] _colliders;
     private Rigidbody _rigidbody;
     private GameController _gameController;
+    private bool _isCollected = false;
 
     private float _flyUpSpeed=5.0f;
 
@@ -31,6 +33,11 @@ public class Collectable : MonoBehaviour
     {
         // Set the new parent and position of the Collectable.
         // Disable all of this object's colliders.
+        if (_isCollected)
+        {
+            return ;
+        }
+        _isCollected=true;
         transform.SetParent(_sphereTransform);
 
         foreach(Collider collider in _colliders)
@@ -52,9 +59,21 @@ public class Collectable : MonoBehaviour
     {
         // Reset this object's parent so it's no longer attached to the Katamari,
         //  and give it a new position ABOVE the Katamari sphere.
+
+        if (!_isCollected)
+        {
+            return ;
+        }
+        _isCollected=false;
         transform.SetParent(null);
 
         transform.position=dropPosition;
+
+        NPC npc = GetComponent<NPC>();
+        if (npc != null)
+        {
+            npc.Eject();
+        }
 
         // Enable all of this object's colliders.
         foreach(Collider collider in _colliders)

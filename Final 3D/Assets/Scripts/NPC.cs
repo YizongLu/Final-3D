@@ -12,12 +12,18 @@ public class NPC : MonoBehaviour
 
     private Transform _playerTransform;
     private bool _wasCaptured=false;
+    private bool _wasEjected=false;
+    private bool _hasExploded=false;
 
     // ------------------------------------------------------------------------
     // You don't need to code anything in this method :)
     private void Start()
     {
-        _playerTransform = GameObject.FindWithTag("Player").transform;
+        GameObject _player = GameObject.FindWithTag("Player");
+        if (_player != null)
+        {
+            _playerTransform=_player.transform;
+        }
     }
 
     // ------------------------------------------------------------------------
@@ -55,6 +61,7 @@ public class NPC : MonoBehaviour
     {
         _wasCaptured = true;
         _navAgent.enabled = false;
+        _wasEjected=false;
         enabled = false;
         _animator.SetBool("trapped", true);
     }
@@ -66,9 +73,11 @@ public class NPC : MonoBehaviour
     //      it should explode.
     private void OnCollisionEnter(Collision collision)
     {
-        if (_wasCaptured)
+        if (_wasCaptured && _wasEjected && !_hasExploded)
         {
-            Instantiate(_explosionVFX,transform.position,Quaternion.identity);
+            _hasExploded=true;
+            GameObject explosion = Instantiate(_explosionVFX,transform.position,Quaternion.identity);
+            Destroy(explosion,5.0f);
             
             AudioSource _audio=Instantiate(_explosionAudio,transform.position,Quaternion.identity);
             _audio.Play();
@@ -80,4 +89,11 @@ public class NPC : MonoBehaviour
         return _wasCaptured;
     }
 
+    public void Eject()
+    {
+        if (_wasCaptured)
+        {
+            _wasEjected=true;
+        }
+    }
 }
