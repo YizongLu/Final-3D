@@ -26,7 +26,6 @@ public class GameController : MonoBehaviour
     private float _timeRemaining;
     private bool _runGame;
 
- 
 
     // ------------------------------------------------------------------------
     // You don't need to code anything in this method :)
@@ -97,6 +96,10 @@ public class GameController : MonoBehaviour
         _runGame = enabled;
     }
 
+    public bool IsGameEnabled()
+    {
+        return _runGame;
+    }
     // ------------------------------------------------------------------------
     // Add a paramter to this method to represent the item's rarity.
     public void CollectItem (Rarity _rarity)

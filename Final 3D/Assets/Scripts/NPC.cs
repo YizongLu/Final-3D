@@ -9,7 +9,7 @@ public class NPC : MonoBehaviour
     [SerializeField] private NavMeshAgent _navAgent;
     [SerializeField] private GameObject _explosionVFX;
     [SerializeField] private AudioSource _explosionAudio;
-
+    [SerializeField] private GameController _gameController;
     private Transform _playerTransform;
     private bool _wasCaptured=false;
     private bool _wasEjected=false;
@@ -29,7 +29,7 @@ public class NPC : MonoBehaviour
     // ------------------------------------------------------------------------
     private void Update()
     {
-        if (_navAgent.enabled==true&&Vector3.Distance(transform.position, _playerTransform.position) <= _interactDistance)
+        if (_gameController.IsGameEnabled()&&_navAgent.enabled==true&&Vector3.Distance(transform.position, _playerTransform.position) <= _interactDistance)
         {
             // Use the GetPositionAwayFromPlayer() method to set this object's
             //      NavMeshAgent destination.
@@ -75,6 +75,10 @@ public class NPC : MonoBehaviour
     {
         if (_wasCaptured && _wasEjected && !_hasExploded)
         {
+            if (collision.gameObject.CompareTag("Items"))
+            {
+                return ;
+            }
             _hasExploded=true;
             GameObject explosion = Instantiate(_explosionVFX,transform.position,Quaternion.identity);
             Destroy(explosion,5.0f);
